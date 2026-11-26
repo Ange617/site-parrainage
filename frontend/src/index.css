@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gid-blue: #0b2545;
+  --color-gid-blue-light: #133c6e;
+  --color-gid-gold: #d4af37;
+  --color-gid-gold-hover: #b8962e;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0b2545;
+}
