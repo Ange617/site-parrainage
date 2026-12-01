@@ -4,6 +4,8 @@ require('dotenv').config();
 require('./config/db'); // Initialise la connexion PostgreSQL
 
 const authRoutes = require('./routes/authRoutes');
+const dashboardRoutes = require('./routes/dashboardRoutes');
+const publicRoutes = require('./routes/publicRoutes');
 
 const app = express();
 
@@ -13,6 +15,9 @@ app.use(express.json()); // Permet de lire le JSON envoyé dans req.body
 
 // Routes de l'API
 app.use('/api/admin', authRoutes);
+app.use('/api/admin', dashboardRoutes);
+app.use('/api/public', publicRoutes);
+
 
 // Route de test rapide
 app.get('/', (req, res) => {
