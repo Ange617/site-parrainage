@@ -128,7 +128,7 @@ export default function Home() {
                         {!missingImages.heroCampus ? (
                             <div className="w-full max-w-xl rounded-2xl overflow-hidden shadow-xl border-4 border-white">
                                 <img
-                                    src="/images/hero-campus.jpg"
+                                    src="/images/hero-etudiants.jpeg"
                                     alt="Étudiants GID devant le campus universitaire"
                                     onError={() => markImageMissing('heroCampus')}
                                     className="w-full h-72 md:h-80 object-cover"
@@ -261,7 +261,7 @@ export default function Home() {
                     <div className="flex items-center gap-3.5">
                         {!missingImages.logoUd ? (
                             <img
-                                src="/images/logo-ud.png"
+                                src="/images/logo-ud.jpeg"
                                 alt="Blason Université de Douala"
                                 onError={() => markImageMissing('logoUd')}
                                 className="w-12 h-12 rounded-full object-contain bg-white p-0.5 border border-gid-gold"

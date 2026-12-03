@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Home from './pages/Home';
 import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
+import AdminParticipants from './pages/AdminParticipants';
 import ProtectedRoute from './components/ProtectedRoute';
 
 export default function App() {
@@ -18,6 +19,14 @@ export default function App() {
           element={
             <ProtectedRoute>
               <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/participants"
+          element={
+            <ProtectedRoute>
+              <AdminParticipants />
             </ProtectedRoute>
           }
         />
