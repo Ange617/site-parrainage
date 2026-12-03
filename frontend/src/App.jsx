@@ -4,6 +4,7 @@ import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminParticipants from './pages/AdminParticipants';
 import AdminImport from './pages/AdminImport';
+import AdminTirage from './pages/AdminTirage';
 import ProtectedRoute from './components/ProtectedRoute';
 
 export default function App() {
@@ -36,6 +37,14 @@ export default function App() {
           element={
             <ProtectedRoute>
               <AdminImport />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/tirage"
+          element={
+            <ProtectedRoute>
+              <AdminTirage />
             </ProtectedRoute>
           }
         />

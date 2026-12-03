@@ -13,7 +13,7 @@ const navItems = [
     { label: 'Tableau de bord', path: '/admin/dashboard', icon: LayoutDashboard, ready: true },
     { label: 'Participants', path: '/admin/participants', icon: Users, ready: true },
     { label: 'Import CSV', path: '/admin/import', icon: Upload, ready: true },
-    { label: 'Tirage & Binômes', path: '/admin/tirage', icon: Shuffle, ready: false },
+    { label: 'Tirage & Binômes', path: '/admin/tirage', icon: Shuffle, ready: true },
     { label: 'Mode Cérémonie', path: '/ceremonie', icon: Sparkles, ready: false },
 ];
 
