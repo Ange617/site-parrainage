@@ -3,6 +3,7 @@ import Home from './pages/Home';
 import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminParticipants from './pages/AdminParticipants';
+import AdminImport from './pages/AdminImport';
 import ProtectedRoute from './components/ProtectedRoute';
 
 export default function App() {
@@ -27,6 +28,14 @@ export default function App() {
           element={
             <ProtectedRoute>
               <AdminParticipants />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/import"
+          element={
+            <ProtectedRoute>
+              <AdminImport />
             </ProtectedRoute>
           }
         />

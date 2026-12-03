@@ -8,6 +8,7 @@ const dashboardRoutes = require('./routes/dashboardRoutes');
 const publicRoutes = require('./routes/publicRoutes');
 const participantRoutes = require('./routes/participantRoutes');
 const photoRoutes = require('./routes/photoRoutes');
+const importRoutes = require('./routes/importRoutes');
 
 const app = express();
 
@@ -20,7 +21,9 @@ app.use('/api/admin', authRoutes);
 app.use('/api/admin', dashboardRoutes);
 app.use('/api/public', publicRoutes);
 app.use('/api/admin/participants', participantRoutes);
+app.use('/api/admin/import', importRoutes);
 app.use('/api/photos', photoRoutes); // Route pour récupérer les photos des participants
+
 
 // Route de test rapide
 app.get('/', (req, res) => {

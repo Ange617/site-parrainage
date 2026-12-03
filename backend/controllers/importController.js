@@ -39,14 +39,14 @@ const mapHeaders = (headers) => {
   const mapping = {};
 
   for (const rawHeader of headers) {
-    const h = normalizeText(rawHeader);
+    const h = normalizeText(rawHeader).replace(/\s+/g, ' ');
 
     // IMPORTANT : vérifier "filiere / specialite" AVANT "niveau" car l'intitulé contient "niveaux 2"
     if (h.includes('filiere') || h.includes('specialite') || h.includes('option')) {
       mapping.specialite = rawHeader;
     } else if (h.includes('prenom')) {
       mapping.prenom = rawHeader;
-    } else if (h === 'nom' || h === 'noms' || h.includes('nom de famille')) {
+    } else if (/\bnoms?\b/.test(h) || h.includes('nom(s)') || h.includes('nom de famille')) {
       mapping.nom = rawHeader;
     } else if (h.includes('naissance')) {
       mapping.date_naissance = rawHeader;
@@ -59,7 +59,7 @@ const mapHeaders = (headers) => {
       h.includes('quelques mots')
     ) {
       mapping.presentation = rawHeader;
-    } else if (h.includes('telephone') || h.includes('phone') || h === 'tel') {
+    } else if (h.includes('telephone') || h.includes('phone') || h.includes('whatsapp') || h === 'tel') {
       mapping.telephone = rawHeader;
     } else if (h.includes('email') || h.includes('e-mail') || h.includes('mail')) {
       mapping.email = rawHeader;
@@ -264,10 +264,14 @@ exports.previewCsvImport = async (req, res) => {
     const headers = Object.keys(records[0]);
     const mapping = mapHeaders(headers);
 
-    if (!mapping.nom || !mapping.prenom || !mapping.niveau) {
+    const manquantes = [];
+    if (!mapping.nom) manquantes.push('Nom');
+    if (!mapping.prenom) manquantes.push('Prénom');
+    if (!mapping.niveau) manquantes.push('Niveau');
+
+    if (manquantes.length > 0) {
       return res.status(400).json({
-        message:
-          'Colonnes indispensables introuvables. Le CSV doit contenir au minimum les colonnes Noms, Prénoms et Niveau.',
+        message: `Colonne(s) indispensable(s) introuvable(s) : ${manquantes.join(', ')}. Colonnes lues : ${headers.join(' | ')}`,
         colonnesDetectees: mapping,
       });
     }
@@ -487,7 +491,7 @@ exports.confirmCsvImport = async (req, res) => {
     for (const filename of savedPhotoFiles) {
       const fullPath = path.join(photosDir, filename);
       if (fs.existsSync(fullPath)) {
-        fs.unlink(fullPath, () => {});
+        fs.unlink(fullPath, () => { });
       }
     }
     console.error('Erreur lors de la confirmation de l’import CSV :', error);
